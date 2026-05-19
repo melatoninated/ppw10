@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas 3 - Perbandingan Dua Bilangan</title>
+  <style>
+    :root {
+      --bg: #f6efe8;
+      --card: rgba(255, 251, 247, 0.95);
+      --text: #233143;
+      --muted: #667085;
+      --accent: #0f766e;
+      --accent-soft: #def7f3;
+      --border: rgba(35, 49, 67, 0.08);
+      --shadow: 0 24px 72px rgba(35, 49, 67, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(180, 83, 9, 0.10), transparent 25%),
+        linear-gradient(135deg, #faf5ef 0%, #ebddcf 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      width: min(760px, 100%);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 38px 38px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p,
+    .content p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+
+    .content {
+      padding: 28px 38px 38px;
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .result-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+    }
+
+    #hasil {
+      margin: 0;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: "Courier New", monospace;
+      color: var(--accent);
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .content {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="hero">
+      <span class="tag">Tugas 3 JavaScript</span>
+      <h1>Perbandingan Dua Bilangan</h1>
+      <p>
+        Program ini menggunakan <code>prompt()</code> untuk meminta input 2 bilangan,
+        kemudian melakukan pengecekan kondisi dan menampilkan hasil perbandingannya.
+      </p>
+    </section>
+
+    <section class="content">
+      <p>
+        Saat halaman dibuka, akan muncul dua kotak input. Masukkan bilangan pertama
+        dan bilangan kedua, lalu hasilnya akan ditampilkan di bawah ini.
+      </p>
+
+      <div class="result-box">
+        <h2>Hasil Perbandingan</h2>
+        <p id="hasil">Menunggu input dari pengguna...</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const bilangan1 = parseFloat(prompt("Masukkan bilangan ke-1:"));
+    const bilangan2 = parseFloat(prompt("Masukkan bilangan ke-2:"));
+
+    let hasilPerbandingan = "";
+
+    if (isNaN(bilangan1) || isNaN(bilangan2)) {
+      hasilPerbandingan = "Input tidak valid. Silakan masukkan angka yang benar.";
+    } else if (bilangan1 > bilangan2) {
+      hasilPerbandingan = "BILANGAN KE-1 LEBIH BESAR DARI BILANGAN KE-2";
+    } else if (bilangan1 < bilangan2) {
+      hasilPerbandingan = "BILANGAN KE-1 LEBIH KECIL DARI BILANGAN KE-2";
+    } else {
+      hasilPerbandingan = "BILANGAN KE-1 SAMA DENGAN BILANGAN KE-2";
+    }
+
+    document.getElementById("hasil").innerHTML = hasilPerbandingan;
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Output JavaScript Dasar</title>
+  <style>
+    :root {
+      --bg: #f4ede7;
+      --card: rgba(255, 251, 246, 0.95);
+      --text: #24303f;
+      --muted: #667085;
+      --accent: #9a3412;
+      --accent-soft: #fde9de;
+      --border: rgba(36, 48, 63, 0.08);
+      --shadow: 0 24px 72px rgba(36, 48, 63, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(154, 52, 18, 0.14), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(8, 145, 178, 0.10), transparent 26%),
+        linear-gradient(135deg, #f8f3ee 0%, #eadccf 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .wrapper {
+      width: min(980px, 100%);
+      background: var(--card);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 40px 40px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 740px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.03rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      padding: 28px 40px 20px;
+    }
+
+    .item {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(154, 52, 18, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 251, 247, 0.96));
+    }
+
+    .item h2 {
+      margin: 0 0 10px;
+      font-size: 1.16rem;
+    }
+
+    .item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .output {
+      margin: 0 40px 40px;
+      padding: 24px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .output h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .output p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    #hasilInnerHTML {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    code {
+      font-family: "Courier New", monospace;
+      color: var(--accent);
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .grid {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .output {
+        margin-left: 22px;
+        margin-right: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <section class="hero">
+      <span class="tag">PPW 10</span>
+      <h1>Contoh Output JavaScript pada Halaman Web</h1>
+      <p>
+        File ini menampilkan empat cara dasar menampilkan output pada JavaScript,
+        yaitu dengan <code>console.log()</code>, <code>alert()</code>,
+        <code>document.write()</code>, dan <code>innerHTML</code>.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="item">
+        <h2>console.log()</h2>
+        <p>Pesan ditampilkan di console browser dan biasanya dipakai untuk debugging.</p>
+      </article>
+
+      <article class="item">
+        <h2>alert()</h2>
+        <p>Pesan muncul dalam kotak dialog agar langsung terlihat oleh pengguna.</p>
+      </article>
+
+      <article class="item">
+        <h2>document.write()</h2>
+        <p>Menuliskan teks secara langsung ke dokumen HTML saat halaman dimuat.</p>
+      </article>
+
+      <article class="item">
+        <h2>innerHTML</h2>
+        <p>Mengubah isi elemen HTML secara dinamis menggunakan JavaScript.</p>
+      </article>
+    </section>
+
+    <section class="output">
+      <h3>Hasil innerHTML</h3>
+      <p>Bagian ini akan diisi oleh JavaScript setelah halaman selesai dimuat.</p>
+      <div id="hasilInnerHTML"></div>
+    </section>
+  </main>
+
+  <script>
+    console.log("Ini adalah output dari console.log(). Silakan lihat di console browser.");
+
+    alert("Ini adalah contoh output JavaScript menggunakan alert().");
+
+    document.write("<p style='text-align:center; margin:0; padding:14px 18px; background:#9a3412; color:#ffffff; font-family:Georgia, serif;'>Ini adalah output dari document.write().</p>");
+
+    document.getElementById("hasilInnerHTML").innerHTML =
+      "Ini adalah output dari innerHTML. Teks ini dimasukkan ke elemen HTML dengan JavaScript.";
+  </script>
+</body>
+</html>
